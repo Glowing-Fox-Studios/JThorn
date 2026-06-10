@@ -1,0 +1,20 @@
+  plugins {
+    id 'java' 
+    id 'application'
+  }
+
+  repositories {
+    mavenCentral()
+  }
+
+  dependencies {
+    
+  }
+
+  application {
+    mainClass.set('gfs.jthorn.Main')
+  }
+
+  jar {
+    manifest.attributes('Main-Class': 'gfs.jthorn.Main')
+  }
