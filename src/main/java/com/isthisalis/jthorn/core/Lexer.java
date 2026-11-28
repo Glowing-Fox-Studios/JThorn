@@ -1,9 +1,9 @@
-package gfs.jthorn.core;
+package com.isthisalis.jthorn.core;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import gfs.jthorn.exception.LexerException;
+import com.isthisalis.jthorn.exception.LexerException;
 
 /**
  * Lexer

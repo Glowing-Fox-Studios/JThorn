@@ -1,4 +1,4 @@
-package gfs.jthorn.exception;
+package com.isthisalis.jthorn.exception;
 
 /**
  * LexerException

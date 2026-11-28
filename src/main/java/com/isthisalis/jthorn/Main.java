@@ -1,9 +1,9 @@
-package gfs.jthorn;
+package com.isthisalis.jthorn;
 
 import java.util.List;
 
-import gfs.jthorn.core.Lexer;
-import gfs.jthorn.core.Token;
+import com.isthisalis.jthorn.core.Lexer;
+import com.isthisalis.jthorn.core.Token;
 
 public class Main {
 

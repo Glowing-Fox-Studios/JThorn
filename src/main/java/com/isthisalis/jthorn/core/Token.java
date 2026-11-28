@@ -1,4 +1,4 @@
-package gfs.jthorn.core;
+package com.isthisalis.jthorn.core;
 
 /**
  * Token

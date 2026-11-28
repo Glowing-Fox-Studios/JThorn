@@ -1,4 +1,4 @@
-package gfs.jthorn.coreutil;
+package com.isthisalis.jthorn.coreutil;
 
 import java.nio.file.Path;
 

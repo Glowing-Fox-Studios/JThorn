@@ -1,4 +1,4 @@
-package gfs.jthorn.coreutil;
+package com.isthisalis.jthorn.coreutil;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -31,6 +31,7 @@ public class IO {
      }
   }
 
+
     /**
      * Loads file from path.
      * @return File source as String.
@@ -45,6 +46,7 @@ public class IO {
       return new RawFile(path, null);
     } 
   }
+
 
   public static void write(Path path, String source) {
     if(!Files.exists(path)) {
@@ -62,6 +64,8 @@ public class IO {
     }
     
   }
+
+
   private static boolean hasHiddenSegments(Path path) { for(Path segment : path ) { if(segment.toString().startsWith(".")) { return true; } } return false; }
   public static String getFileName(Path path) {
     int dot = path.getFileName().toString().lastIndexOf('.');
