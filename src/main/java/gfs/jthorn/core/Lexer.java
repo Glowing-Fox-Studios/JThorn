@@ -83,7 +83,7 @@ public class Lexer {
           break;
 
         case '=':
-          if (peek(1) == '=') { push(TokenType.Eq, "=="); advance(2); }
+          if (peek(1) == '=') { push(TokenType.Eq, "=="); advance(2); break; }
           push(TokenType.Assign, "="); advance(1);
           break;
 
@@ -114,11 +114,11 @@ public class Lexer {
         default:
           if (Character.isDigit(c)) { tokenizeNum(); break; }
           if (Character.isLetter(c) || c == '_') { tokenizeIdent(); break; }
-          throw new LexerException("Unexpected symbol: "+peek(pos), line, pos);
+          throw new LexerException("Unexpected symbol: "+c, line, pos);
       }
     }
 
-    tokens.add(new Token(TokenType.Eof, 1, pos, line, offset, 0));
+    tokens.add(new Token(TokenType.Eof, 1, pos, line, offset, ""));
     return tokens;
   }
 
@@ -145,24 +145,35 @@ public class Lexer {
   }
 
 
+  private void push(TokenType type, int startLen, int startPos, int startLine, int startOffset, String text) {
+    tokens.add(new Token(type, startLen, startPos, startLine, startOffset, text));
+  }
+
   private void push(TokenType type, String text) {
-    tokens.add(new Token(type, line, offset, pos, text.length(), text));
+    tokens.add(new Token(type, text.length(), pos, line, offset, text));
   }
 
 
   private void tokenizeIdent() {
-    int start = pos;
+    int startPos = pos;
+    int startLine = line;
+    int startOffset = offset;
+
     while (Character.isLetterOrDigit(peek(0)) || peek(0) == '_') {
       advance(1);
     }
 
-    String text = new String(source, start, pos - start);
+    String text = new String(source, startPos, pos - startPos);
     TokenType type = TokenType.resolveType(text);
-    push(type, text);
+    push(type, text.length(), startPos, startLine, startOffset, text);
   }
 
 
   private void tokenizeStr() {
+    int startPos = pos;
+    int startLine = line;
+    int startOffset = offset;
+    
     advance(1);
     StringBuilder sb = new StringBuilder();
 
@@ -176,12 +187,15 @@ public class Lexer {
     if ( pos >= source.length) throw new LexerException("Unterminated string literal", line, pos);
 
     advance(1);
-    push(TokenType.StrLit, sb.toString());
+    push(TokenType.StrLit, sb.toString().length(), startPos, startLine, startOffset, sb.toString());
+    //push(TokenType.StrLit, sb.toString());
   }
 
 
   private void tokenizeNum() {
-    int start = pos;
+    int startPos = pos;
+    int startLine = line;
+    int startOffset = offset;
     boolean hasDot = false;
 
     while (Character.isDigit(peek(0)) || peek(0) == '.') {
@@ -192,8 +206,8 @@ public class Lexer {
       advance(1);
     }
 
-    String num = new String(source, start, pos - start);
-    push(TokenType.NumLit, num);
+    String num = new String(source, startPos, pos - startPos);
+    push(TokenType.NumLit, num.length(), startPos, startLine, startOffset, num);
   }
 
 }
