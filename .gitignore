@@ -2,7 +2,8 @@
 .gradle
 .project
 .settings
-
+bin
+build
 
 # Compiled class file
 *.class
