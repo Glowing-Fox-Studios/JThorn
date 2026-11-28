@@ -1,6 +1,6 @@
 package gfs.jthorn.coreutil;
 
-public class Processor {
+public final class Processor {
 
     public static CompiledFile process(RawFile source) {
       return new CompiledFile(source.path(), new String(source.source()));
