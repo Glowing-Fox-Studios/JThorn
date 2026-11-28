@@ -11,6 +11,6 @@ public class LexerException extends RuntimeException {
 
 
   private static String formatMessage(String message, int line, int pos) {
-    return String.format("[Lexer Error!]: at line %d:%s symbol", line, pos, message);
+    return String.format("%s at line %d : char %d", message, line, pos);
   }
 }
