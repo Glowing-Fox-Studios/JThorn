@@ -4,6 +4,7 @@
 .settings
 bin
 build
+.vscode
 
 # Compiled class file
 *.class
