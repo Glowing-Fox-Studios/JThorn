@@ -7,28 +7,24 @@ public class Token {
 
   public TokenType type;
 
-  public String str;
-  public boolean bool;
-  public int num;
-  public double doubl;
-  public float fl;
+  public String content;
   
   public int len;
   public int pos;
   public int line;
   public int offset;
 
-  public Token(TokenType type, int len, int pos, int line, int offset, String str) {
+  public Token(TokenType type, int len, int pos, int line, int offset, String content) {
     this.type = type;
     this.len = len;
     this.pos = pos;
     this.line = line;
     this.offset = offset;
-    this.str = str;
+    this.content = content;
   }
 
 
-  public Token(TokenType type, int len, int pos, int line, int offset, boolean bool) {
+  /*public Token(TokenType type, int len, int pos, int line, int offset, boolean bool) {
     this.type = type;
     this.len = len;
     this.pos = pos;
@@ -74,5 +70,10 @@ public class Token {
     this.pos = pos;
     this.line = line;
     this.offset = offset; 
+  }*/
+
+  @Override
+  public String toString() {
+    return "Token[Type = " + type + " length = " + len + " position = " + pos + " line = " + line + " offset = " + offset + " content = " + content + " ]";
   }
 }
