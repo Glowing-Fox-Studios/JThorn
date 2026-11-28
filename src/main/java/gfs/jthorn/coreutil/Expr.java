@@ -1,0 +1,70 @@
+package gfs.jthorn.coreutil;
+
+/**
+ * Expr
+ */
+public abstract class Expr {
+
+  public final int line;
+  public final int column;
+
+  protected Expr(int line, int column) {
+    this.line = line;
+    this.column = column;
+  }
+
+
+  public static class Num extends Expr {
+
+    public final double val;
+
+    public Num(double val, int line, int column) {
+      super(line, column);
+      this.val = val;
+    }
+  }
+
+
+  public static class Str extends Expr {
+
+    public final String val;
+
+    public Str(String val, int line, int column) {
+      super(line, column);
+      this.val = val;
+    }
+  }
+
+
+  public static class Id extends Expr {
+
+    public final String name;
+
+    public Id(String name, int line, int column) {
+      super(line, column);
+      this.name = name;
+    }
+  }
+
+
+  public static class Bool extends Expr {
+
+    public final boolean val;
+
+    public Bool(boolean val, int line, int column) {
+      super(line, column);
+      this.val = val;
+    }
+  }
+
+
+  public static class Unary extends Expr {
+
+    public final Op.UnaryOp op;
+
+    public Unary(Op.UnaryOp op, int line, int column) {
+      super(line, column);
+      this.op = op;
+    }
+  }
+}
