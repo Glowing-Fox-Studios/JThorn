@@ -61,10 +61,16 @@ public abstract class Expr {
   public static class Unary extends Expr {
 
     public final Op.UnaryOp op;
+    public final Expr right;
 
-    public Unary(Op.UnaryOp op, int line, int column) {
+    public Unary(Op.UnaryOp op, Expr right, int line, int column) {
       super(line, column);
       this.op = op;
+      this.right = right;
     }
   }
+
+  /*public static class Binary extends Expr {
+    
+  }*/
 }
