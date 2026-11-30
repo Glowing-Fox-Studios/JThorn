@@ -1,4 +1,4 @@
-package com.isthisalis.jthorn.coreutil;
+package com.isthisalis.jthorn.util;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -33,17 +33,16 @@ public class IO {
 
 
     /**
-     * Loads file from path.
+     * Loads source from file's path.
      * @return File source as String.
      */
-  public static RawFile load(Path path) {
+  public static String load(Path path) {
     try {
-      byte[] source = Files.readAllBytes(path);
-      return new RawFile(path, source);
-
+      return Files.readString(path);
     } catch(IOException e) {
-      System.out.println("ERROR:"+e);
-      return new RawFile(path, null);
+      e.printStackTrace();
+      System.out.println("ERROR: " + e);
+      return "";
     } 
   }
 

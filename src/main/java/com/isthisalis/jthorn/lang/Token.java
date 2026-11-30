@@ -1,4 +1,4 @@
-package com.isthisalis.jthorn.core;
+package com.isthisalis.jthorn.lang;
 
 /**
  * Token

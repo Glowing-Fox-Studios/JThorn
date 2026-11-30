@@ -1,4 +1,4 @@
-package com.isthisalis.jthorn.core;
+package com.isthisalis.jthorn.lang;
 
 import java.util.HashMap;
 import java.util.Map;

@@ -1,4 +1,4 @@
-package com.isthisalis.jthorn.coreutil;
+package com.isthisalis.jthorn.lang;
 
 /**
  * Expr

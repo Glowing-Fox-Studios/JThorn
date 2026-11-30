@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.isthisalis.jthorn.exception.LexerException;
+import com.isthisalis.jthorn.lang.Token;
+import com.isthisalis.jthorn.lang.TokenType;
 
 /**
  * Lexer
