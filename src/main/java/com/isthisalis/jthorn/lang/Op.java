@@ -4,23 +4,25 @@ public final class Op {
 
   private Op() {}
   
-  public enum ArithOp {
+  public enum ArithOp implements Operator {
     Add, Sub,
     Mul, Div
   }
 
 
-  public enum CompOp {
+  public enum CompOp implements Operator {
     Gt, Ge, Lt, Le, Eq, Ne
   }
 
 
-  public enum LogicOp {
+  public enum LogicOp implements Operator {
     And, Or
   }
 
 
-  public enum UnaryOp {
+  public enum UnaryOp implements Operator {
     Not, Neg
   }
+
+  protected interface Operator {}
 }
