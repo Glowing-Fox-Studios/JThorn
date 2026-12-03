@@ -36,7 +36,6 @@ public enum TokenType {
     // Keywords
     Fn,
     If,
-    Elif,
     Else,
     While,
     Break,
@@ -57,7 +56,6 @@ public enum TokenType {
 
       keywords.put("fn", Fn);
       keywords.put("if", If);
-      keywords.put("elif", Elif);
       keywords.put("else", Else);
       keywords.put("while", While);
       keywords.put("break", Break);
