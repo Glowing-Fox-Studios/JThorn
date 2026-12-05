@@ -4,7 +4,10 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.isthisalis.jthorn.core.Interpreter;
 import com.isthisalis.jthorn.core.Lexer;
+import com.isthisalis.jthorn.core.Parser;
+import com.isthisalis.jthorn.lang.Stmt;
 import com.isthisalis.jthorn.lang.Token;
 import com.isthisalis.jthorn.util.IO;
 
@@ -21,6 +24,7 @@ public class Main {
             codeFiles.add(IO.load(path));
           }
 
+
           Lexer lexer = new Lexer();
           List<List<Token>> tokenized = new ArrayList<>();
 
@@ -28,12 +32,21 @@ public class Main {
             tokenized.add(lexer.tokenize(code));
           }
 
+
+          Parser parser = new Parser();
+          List<List<Stmt>> parsed = new ArrayList<>();
+
           for (List<Token> tokens : tokenized) {
-            for (Token token : tokens) {
-              System.out.println(token.toString());
-              System.out.println("\n");
-            }
+            parsed.add(parser.parse(tokens));
           }
+
+
+          Interpreter interpreter = new Interpreter();
+          for (List<Stmt> stmts : parsed) {
+            interpreter.interpret(stmts);
+          }
+
+
         } else System.out.println("No .jth files found!");
     }
 }
