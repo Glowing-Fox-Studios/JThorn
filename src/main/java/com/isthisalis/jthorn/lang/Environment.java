@@ -27,7 +27,7 @@ public class Environment {
         } else throw new InterpreterException("No variable '" + name + "' found!");
     }
 
-    protected boolean contains(String name) {
+    public boolean contains(String name) {
         if (!content.containsKey(name)) {
             if (parent != null) {
                 return parent.contains(name);
