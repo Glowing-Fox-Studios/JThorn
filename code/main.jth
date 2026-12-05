@@ -1,7 +1,15 @@
-fn main() {   
+fn main() {
+  x = 1
   if x == 10 { 
     print("Hello")
   } else if x == 1 {
       print("World!")
     }
 }
+
+fn h(x) {
+  print(x)
+}
+
+main()
+h("1.1.1")
