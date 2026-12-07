@@ -60,16 +60,26 @@ public class Interpreter {
             Object right = evaluate(b.right);
 
             if (b.op == Op.CompOp.Eq) { return java.util.Objects.equals(right, left); }
+            if (b.op == Op.CompOp.Gt) { return null; }
         }
         
         if (expr instanceof Expr.Call c) {
-            if (c.callee instanceof Expr.Id id && id.name.equals("print")) {
+            if (c.callee instanceof Expr.Id id) {
                 List<Object> args = new ArrayList<>();
-                for (Expr e : c.args) {
-                    args.add(evaluate(e));
+                    for (Expr e : c.args) {
+                        args.add(evaluate(e));
+                    }
+
+                if (id.name.equals("print")) {
+                    System.out.print(args.size() == 1 ? args.get(0) : args);
+                    return null;
                 }
-                System.out.println(args.size() == 1 ? args.get(0) : args);
-                return null;
+
+                if (id.name.equals("println")) {
+                    System.out.print("\n");
+                    System.out.println(args.size() == 1 ? args.get(0) : args);
+                    return null;
+                }
             }
 
             Object callee = evaluate(c.callee);
