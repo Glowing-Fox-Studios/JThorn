@@ -1,0 +1,22 @@
+fn main() {
+  x = 1
+  a = "Meow"
+  if x == 10 { 
+    out("Hello")
+
+  } else if a == "Meow" {
+      out("World!")
+      x = 10
+    }
+
+  if x == 10 {
+    out("x == 1")
+  }
+}
+
+fn out(x) {
+  print(x)
+}
+
+main()
+out("1.1.1")
