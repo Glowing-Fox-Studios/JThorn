@@ -31,7 +31,6 @@ public enum TokenType {
     Id,
     StrLit,
     NumLit,
-    Bool,
 
     // Keywords
     Fn,
@@ -42,11 +41,10 @@ public enum TokenType {
     Continue,
     Return,
 
-    // Functions
-    Print,
-    Input,
+    // Variable types
     Num,
     Str,
+    Bool,
 
     Eof;
     
