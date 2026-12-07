@@ -161,6 +161,16 @@ public class Parser {
 
     private Expr assignment() {
         Expr expr = equality();
+
+        while(match(TokenType.Gt, TokenType.Lt, TokenType.Ge, TokenType.Le)) {
+            Token op = prev();
+
+            Expr val = assignment();
+            if (expr instanceof Expr.Id id) {
+                return null;
+            }
+        }
+
         if (match(TokenType.Assign)) {
             Token equals = prev();
 
@@ -171,6 +181,8 @@ public class Parser {
                 throw new ParseException("Expected variable in equation!", equals.line, equals.offset);
             }
         }
+
+        
         return expr;
     }
 }
